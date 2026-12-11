@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد | سامانه مدیریت تربیت بدنی</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Sidebar Overlay (Mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo-circle mx-auto" style="width:55px;height:55px;">
+        <i class="fa-solid fa-dumbbell fa-lg text-white"></i>
+      </div>
+      <h5>تربیت بدنی</h5>
+      <small class="text-muted">پنل مدیریت</small>
+    </div>
+    <ul class="nav flex-column">
+      <li class="nav-section">اصلی</li>
+      <li class="nav-item">
+        <a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-house"></i> داشبورد</a>
+      </li>
+      <li class="nav-item">
+        <a href="students.html" class="nav-link"><i class="fa-solid fa-users"></i> دانشجویان</a>
+      </li>
+      <li class="nav-item">
+        <a href="student-add.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> افزودن دانشجو</a>
+      </li>
+      <li class="nav-section">عملیات</li>
+      <li class="nav-item">
+        <a href="calculator.html" class="nav-link"><i class="fa-solid fa-calculator"></i> محاسبات و فرمول‌ها</a>
+      </li>
+      <li class="nav-item">
+        <a href="reports.html" class="nav-link"><i class="fa-solid fa-chart-bar"></i> گزارش‌ها و خروجی</a>
+      </li>
+      <li class="nav-item">
+        <a href="classes.html" class="nav-link"><i class="fa-solid fa-chalkboard-user"></i> کلاس‌ها و گروه‌ها</a>
+      </li>
+      <li class="nav-section">حساب کاربری</li>
+      <li class="nav-item">
+        <a href="profile.html" class="nav-link"><i class="fa-solid fa-circle-user"></i> پروفایل</a>
+      </li>
+      <li class="nav-item">
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> تنظیمات</a>
+      </li>
+      <li class="nav-item">
+        <a href="../login.html" class="nav-link text-danger"><i class="fa-solid fa-right-from-bracket"></i> خروج</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-secondary d-md-none" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <h1 class="page-title">داشبورد</h1>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="dropdown">
+        <button class="btn btn-outline-dark btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          <i class="fa-solid fa-user-circle me-1"></i> علی محمدی
+        </button>
+        <ul class="dropdown-menu dropdown-menu-start">
+          <li><a class="dropdown-item" href="profile.html">پروفایل</a></li>
+          <li><a class="dropdown-item" href="settings.html">تنظیمات</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="../login.html">خروج</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Welcome -->
+    <div class="card mb-4">
+      <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <h4 class="mb-1">خوش آمدید، علی محمدی 👋</h4>
+          <p class="text-muted mb-0">امروز یکشنبه ۵ مهر ۱۴۰۵ — مدیریت دانشجویان و آمار تربیت بدنی</p>
+        </div>
+        <a href="student-add.html" class="btn btn-dark"><i class="fa-solid fa-plus me-1"></i> افزودن دانشجو</a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card stats-card">
+          <div class="icon-box bg-primary-soft"><i class="fa-solid fa-users"></i></div>
+          <div class="value">۲۴۸</div>
+          <div class="label">کل دانشجویان</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card stats-card">
+          <div class="icon-box bg-success-soft"><i class="fa-solid fa-user-check"></i></div>
+          <div class="value">۱۸۶</div>
+          <div class="label">فعال</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card stats-card">
+          <div class="icon-box bg-warning-soft"><i class="fa-solid fa-chalkboard"></i></div>
+          <div class="value">۱۲</div>
+          <div class="label">کلاس فعال</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card stats-card">
+          <div class="icon-box bg-info-soft"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="value">۳۲</div>
+          <div class="label">ارزیابی امروز</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Chart -->
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header-custom">
+            <span><i class="fa-solid fa-chart-area me-2"></i>آمار ثبت‌نام ماهانه</span>
+          </div>
+          <div class="card-body">
+            <canvas id="monthlyChart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="col-lg-4">
+        <div class="card h-100">
+          <div class="card-header-custom">
+            <span><i class="fa-solid fa-clock me-2"></i>فعالیت‌های اخیر</span>
+          </div>
+          <div class="card-body p-0">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex gap-3 py-3">
+                <div class="avatar bg-success text-white" style="font-size:0.8rem;">س</div>
+                <div>
+                  <div class="fw-semibold">سارا احمدی</div>
+                  <small class="text-muted">ثبت‌نام جدید — ۲ ساعت پیش</small>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 py-3">
+                <div class="avatar bg-info text-white" style="font-size:0.8rem;">م</div>
+                <div>
+                  <div class="fw-semibold">محمد رضایی</div>
+                  <small class="text-muted">ارزیابی BMI — ۵ ساعت پیش</small>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 py-3">
+                <div class="avatar bg-warning text-dark" style="font-size:0.8rem;">ف</div>
+                <div>
+                  <div class="fw-semibold">فاطمه کریمی</div>
+                  <small class="text-muted">به‌روزرسانی پروفایل — دیروز</small>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 py-3">
+                <div class="avatar bg-primary text-white" style="font-size:0.8rem;">ع</div>
+                <div>
+                  <div class="fw-semibold">علی نوری</div>
+                  <small class="text-muted">ثبت‌نام در کلاس شنا — دیروز</small>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Students Table -->
+    <div class="card mt-4">
+      <div class="card-header-custom">
+        <span><i class="fa-solid fa-user-graduate me-2"></i>آخرین دانشجویان ثبت‌شده</span>
+        <a href="students.html" class="btn btn-sm btn-outline-dark">مشاهده همه</a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>نام</th>
+                <th>کد دانشجویی</th>
+                <th>رشته / گروه</th>
+                <th>وضعیت</th>
+                <th>تاریخ ثبت</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>۱</td>
+                <td>سارا احمدی</td>
+                <td>۱۴۰۳۱۲۳۴۵</td>
+                <td>شنا — مبتدی</td>
+                <td><span class="badge bg-success badge-status">فعال</span></td>
+                <td>۱۴۰۵/۰۷/۰۳</td>
+              </tr>
+              <tr>
+                <td>۲</td>
+                <td>محمد رضایی</td>
+                <td>۱۴۰۳۱۲۳۴۶</td>
+                <td>فوتبال — متوسط</td>
+                <td><span class="badge bg-success badge-status">فعال</span></td>
+                <td>۱۴۰۵/۰۷/۰۲</td>
+              </tr>
+              <tr>
+                <td>۳</td>
+                <td>فاطمه کریمی</td>
+                <td>۱۴۰۳۱۲۳۴۷</td>
+                <td>والیبال — پیشرفته</td>
+                <td><span class="badge bg-warning text-dark badge-status">در انتظار</span></td>
+                <td>۱۴۰۵/۰۷/۰۱</td>
+              </tr>
+              <tr>
+                <td>۴</td>
+                <td>علی نوری</td>
+                <td>۱۴۰۳۱۲۳۴۸</td>
+                <td>بدنسازی</td>
+                <td><span class="badge bg-success badge-status">فعال</span></td>
+                <td>۱۴۰۵/۰۶/۲۸</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    const ctx = document.getElementById('monthlyChart');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر'],
+        datasets: [{
+          label: 'ثبت‌نام',
+          data: [28, 35, 42, 38, 45, 52, 48],
+          borderColor: '#1a1a2e',
+          backgroundColor: 'rgba(26,26,46,0.08)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

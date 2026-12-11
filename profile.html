@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروفایل | سامانه مدیریت تربیت بدنی</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo-circle mx-auto" style="width:55px;height:55px;"><i class="fa-solid fa-dumbbell fa-lg text-white"></i></div>
+      <h5>تربیت بدنی</h5>
+      <small class="text-muted">پنل مدیریت</small>
+    </div>
+    <ul class="nav flex-column">
+      <li class="nav-section">اصلی</li>
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i> داشبورد</a></li>
+      <li class="nav-item"><a href="students.html" class="nav-link"><i class="fa-solid fa-users"></i> دانشجویان</a></li>
+      <li class="nav-item"><a href="student-add.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> افزودن دانشجو</a></li>
+      <li class="nav-section">عملیات</li>
+      <li class="nav-item"><a href="calculator.html" class="nav-link"><i class="fa-solid fa-calculator"></i> محاسبات و فرمول‌ها</a></li>
+      <li class="nav-item"><a href="reports.html" class="nav-link"><i class="fa-solid fa-chart-bar"></i> گزارش‌ها و خروجی</a></li>
+      <li class="nav-item"><a href="classes.html" class="nav-link"><i class="fa-solid fa-chalkboard-user"></i> کلاس‌ها و گروه‌ها</a></li>
+      <li class="nav-section">حساب کاربری</li>
+      <li class="nav-item"><a href="profile.html" class="nav-link active"><i class="fa-solid fa-circle-user"></i> پروفایل</a></li>
+      <li class="nav-item"><a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> تنظیمات</a></li>
+      <li class="nav-item"><a href="../login.html" class="nav-link text-danger"><i class="fa-solid fa-right-from-bracket"></i> خروج</a></li>
+    </ul>
+  </div>
+
+  <header class="app-header">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-secondary d-md-none" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <h1 class="page-title">پروفایل کاربری</h1>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card text-center">
+          <div class="card-body py-4">
+            <div class="avatar avatar-lg mx-auto mb-3 bg-dark text-white">ع</div>
+            <h4>علی محمدی</h4>
+            <p class="text-muted">مدیر سیستم</p>
+            <span class="badge bg-dark">Admin</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header-custom">تغییر رمز عبور</div>
+          <div class="card-body">
+            <form id="passwordForm">
+              <div class="mb-3">
+                <label class="form-label">رمز فعلی</label>
+                <input type="password" class="form-control text-start">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">رمز جدید</label>
+                <input type="password" class="form-control text-start">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">تکرار رمز جدید</label>
+                <input type="password" class="form-control text-start">
+              </div>
+              <button type="submit" class="btn btn-dark w-100">تغییر رمز</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header-custom">اطلاعات شخصی</div>
+          <div class="card-body">
+            <form id="profileForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">نام</label>
+                  <input type="text" class="form-control" value="علی">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">نام خانوادگی</label>
+                  <input type="text" class="form-control" value="محمدی">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">ایمیل</label>
+                  <input type="email" class="form-control text-start" value="admin@pe-system.ir">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">موبایل</label>
+                  <input type="tel" class="form-control text-start" value="09121234567">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">نقش</label>
+                  <input type="text" class="form-control" value="مدیر سیستم" disabled>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">تاریخ عضویت</label>
+                  <input type="text" class="form-control" value="۱۴۰۴/۰۱/۱۵" disabled>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark mt-4 px-4"><i class="fa-solid fa-save me-1"></i> ذخیره تغییرات</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('پروفایل با موفقیت به‌روزرسانی شد.');
+    });
+    document.getElementById('passwordForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('رمز عبور با موفقیت تغییر کرد.');
+    });
+  </script>
+</body>
+</html>

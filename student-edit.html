@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ویرایش دانشجو | سامانه مدیریت تربیت بدنی</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo-circle mx-auto" style="width:55px;height:55px;"><i class="fa-solid fa-dumbbell fa-lg text-white"></i></div>
+      <h5>تربیت بدنی</h5>
+      <small class="text-muted">پنل مدیریت</small>
+    </div>
+    <ul class="nav flex-column">
+      <li class="nav-section">اصلی</li>
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i> داشبورد</a></li>
+      <li class="nav-item"><a href="students.html" class="nav-link active"><i class="fa-solid fa-users"></i> دانشجویان</a></li>
+      <li class="nav-item"><a href="student-add.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> افزودن دانشجو</a></li>
+      <li class="nav-section">عملیات</li>
+      <li class="nav-item"><a href="calculator.html" class="nav-link"><i class="fa-solid fa-calculator"></i> محاسبات و فرمول‌ها</a></li>
+      <li class="nav-item"><a href="reports.html" class="nav-link"><i class="fa-solid fa-chart-bar"></i> گزارش‌ها و خروجی</a></li>
+      <li class="nav-item"><a href="classes.html" class="nav-link"><i class="fa-solid fa-chalkboard-user"></i> کلاس‌ها و گروه‌ها</a></li>
+      <li class="nav-section">حساب کاربری</li>
+      <li class="nav-item"><a href="profile.html" class="nav-link"><i class="fa-solid fa-circle-user"></i> پروفایل</a></li>
+      <li class="nav-item"><a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> تنظیمات</a></li>
+      <li class="nav-item"><a href="../login.html" class="nav-link text-danger"><i class="fa-solid fa-right-from-bracket"></i> خروج</a></li>
+    </ul>
+  </div>
+
+  <header class="app-header">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-secondary d-md-none" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <h1 class="page-title">ویرایش دانشجو</h1>
+    </div>
+    <a href="students.html" class="btn btn-outline-secondary btn-sm">بازگشت</a>
+  </header>
+
+  <div class="main-content">
+    <div class="card">
+      <div class="card-header-custom">
+        <span><i class="fa-solid fa-pen me-2"></i>ویرایش مشخصات — سارا احمدی</span>
+      </div>
+      <div class="card-body">
+        <form id="editStudentForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">نام</label>
+              <input type="text" class="form-control" value="سارا" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">نام خانوادگی</label>
+              <input type="text" class="form-control" value="احمدی" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">کد دانشجویی</label>
+              <input type="text" class="form-control" value="۱۴۰۳۱۲۳۴۵" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">کد ملی</label>
+              <input type="text" class="form-control" value="۰۰۱۲۳۴۵۶۷۸">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">شماره موبایل</label>
+              <input type="tel" class="form-control text-start" value="09123456789">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">تاریخ تولد</label>
+              <input type="date" class="form-control" value="2005-06-05">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">جنسیت</label>
+              <select class="form-select">
+                <option value="male">مرد</option>
+                <option value="female" selected>زن</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">گروه خونی</label>
+              <select class="form-select">
+                <option>A+</option><option selected>A+</option>
+                <option>B+</option><option>O+</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">قد (cm)</label>
+              <input type="number" class="form-control" value="165" step="0.1">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">وزن (kg)</label>
+              <input type="number" class="form-control" value="61" step="0.1">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">گروه / کلاس</label>
+              <select class="form-select">
+                <option selected>شنا — مبتدی</option>
+                <option>شنا — متوسط</option>
+                <option>فوتبال — متوسط</option>
+                <option>بدنسازی</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">ایمیل</label>
+              <input type="email" class="form-control text-start" value="sara@example.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">وضعیت</label>
+              <select class="form-select">
+                <option value="active" selected>فعال</option>
+                <option value="pending">در انتظار</option>
+                <option value="inactive">غیرفعال</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">آدرس</label>
+              <textarea class="form-control" rows="2">تهران، خیابان ولیعصر</textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">سوابق پزشکی</label>
+              <textarea class="form-control" rows="2">ندارد</textarea>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-dark px-4"><i class="fa-solid fa-save me-1"></i> ذخیره تغییرات</button>
+            <a href="student-view.html" class="btn btn-outline-secondary">انصراف</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.getElementById('editStudentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('تغییرات با موفقیت ذخیره شد.');
+      window.location.href = 'student-view.html';
+    });
+  </script>
+</body>
+</html>

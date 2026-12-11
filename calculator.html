@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محاسبات و فرمول‌ها | سامانه مدیریت تربیت بدنی</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo-circle mx-auto" style="width:55px;height:55px;"><i class="fa-solid fa-dumbbell fa-lg text-white"></i></div>
+      <h5>تربیت بدنی</h5>
+      <small class="text-muted">پنل مدیریت</small>
+    </div>
+    <ul class="nav flex-column">
+      <li class="nav-section">اصلی</li>
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i> داشبورد</a></li>
+      <li class="nav-item"><a href="students.html" class="nav-link"><i class="fa-solid fa-users"></i> دانشجویان</a></li>
+      <li class="nav-item"><a href="student-add.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> افزودن دانشجو</a></li>
+      <li class="nav-section">عملیات</li>
+      <li class="nav-item"><a href="calculator.html" class="nav-link active"><i class="fa-solid fa-calculator"></i> محاسبات و فرمول‌ها</a></li>
+      <li class="nav-item"><a href="reports.html" class="nav-link"><i class="fa-solid fa-chart-bar"></i> گزارش‌ها و خروجی</a></li>
+      <li class="nav-item"><a href="classes.html" class="nav-link"><i class="fa-solid fa-chalkboard-user"></i> کلاس‌ها و گروه‌ها</a></li>
+      <li class="nav-section">حساب کاربری</li>
+      <li class="nav-item"><a href="profile.html" class="nav-link"><i class="fa-solid fa-circle-user"></i> پروفایل</a></li>
+      <li class="nav-item"><a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> تنظیمات</a></li>
+      <li class="nav-item"><a href="../login.html" class="nav-link text-danger"><i class="fa-solid fa-right-from-bracket"></i> خروج</a></li>
+    </ul>
+  </div>
+
+  <header class="app-header">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-secondary d-md-none" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <h1 class="page-title">محاسبات و فرمول‌های بدنی</h1>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="row g-4">
+      <!-- BMI Calculator -->
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header-custom">
+            <span><i class="fa-solid fa-weight-scale me-2"></i>محاسبه BMI (شاخص توده بدنی)</span>
+          </div>
+          <div class="card-body">
+            <form id="bmiForm">
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label">وزن (کیلوگرم)</label>
+                  <input type="number" class="form-control" id="bmiWeight" min="30" max="200" step="0.1" value="70" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">قد (سانتی‌متر)</label>
+                  <input type="number" class="form-control" id="bmiHeight" min="100" max="250" step="0.1" value="175" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark w-100 mt-3">محاسبه BMI</button>
+            </form>
+            <div id="bmiResult" class="result-box mt-3 d-none">
+              <div class="result-value" id="bmiValue">—</div>
+              <div id="bmiStatus" class="mt-1">—</div>
+              <small class="opacity-75">BMI = وزن (kg) ÷ قد² (m)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BMR Calculator -->
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header-custom">
+            <span><i class="fa-solid fa-fire me-2"></i>محاسبه BMR (متابولیسم پایه)</span>
+          </div>
+          <div class="card-body">
+            <form id="bmrForm">
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label">وزن (kg)</label>
+                  <input type="number" class="form-control" id="bmrWeight" value="70" step="0.1" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">قد (cm)</label>
+                  <input type="number" class="form-control" id="bmrHeight" value="175" step="0.1" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">سن</label>
+                  <input type="number" class="form-control" id="bmrAge" value="25" min="10" max="100" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">جنسیت</label>
+                  <select class="form-select" id="bmrGender">
+                    <option value="male">مرد</option>
+                    <option value="female">زن</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark w-100 mt-3">محاسبه BMR</button>
+            </form>
+            <div id="bmrResult" class="result-box mt-3 d-none">
+              <div class="result-value" id="bmrValue">—</div>
+              <div class="mt-1">کالری در روز (Harris-Benedict)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body Fat -->
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header-custom">
+            <span><i class="fa-solid fa-percent me-2"></i>درصد چربی بدن (تخمینی)</span>
+          </div>
+          <div class="card-body">
+            <form id="bfForm">
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label">BMI</label>
+                  <input type="number" class="form-control" id="bfBmi" value="22.5" step="0.1" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">سن</label>
+                  <input type="number" class="form-control" id="bfAge" value="25" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">جنسیت</label>
+                  <select class="form-select" id="bfGender">
+                    <option value="1">مرد</option>
+                    <option value="0">زن</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark w-100 mt-3">محاسبه درصد چربی</button>
+            </form>
+            <div id="bfResult" class="result-box mt-3 d-none">
+              <div class="result-value" id="bfValue">—</div>
+              <div class="mt-1">درصد چربی تخمینی</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ideal Weight -->
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header-custom">
+            <span><i class="fa-solid fa-heart-pulse me-2"></i>وزن ایده‌آل</span>
+          </div>
+          <div class="card-body">
+            <form id="idealForm">
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label">قد (cm)</label>
+                  <input type="number" class="form-control" id="idealHeight" value="175" step="0.1" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">جنسیت</label>
+                  <select class="form-select" id="idealGender">
+                    <option value="male">مرد</option>
+                    <option value="female">زن</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark w-100 mt-3">محاسبه وزن ایده‌آل</button>
+            </form>
+            <div id="idealResult" class="result-box mt-3 d-none">
+              <div class="result-value" id="idealValue">—</div>
+              <div class="mt-1">کیلوگرم (فرمول Devine)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formula Reference -->
+    <div class="card mt-4">
+      <div class="card-header-custom">
+        <span><i class="fa-solid fa-book me-2"></i>مرجع فرمول‌ها</span>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0">
+            <thead>
+              <tr>
+                <th>شاخص</th>
+                <th>فرمول</th>
+                <th>توضیح</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BMI</strong></td>
+                <td>وزن (kg) / قد² (m)</td>
+                <td>کمتر از ۱۸.۵: کمبود وزن | ۱۸.۵–۲۴.۹: نرمال | ۲۵–۲۹.۹: اضافه وزن | ۳۰+: چاقی</td>
+              </tr>
+              <tr>
+                <td><strong>BMR (مرد)</strong></td>
+                <td>۸۸.۳۶۲ + (۱۳.۳۹۷ × وزن) + (۴.۷۹۹ × قد) − (۵.۶۷۷ × سن)</td>
+                <td>کالری مورد نیاز در حالت استراحت</td>
+              </tr>
+              <tr>
+                <td><strong>BMR (زن)</strong></td>
+                <td>۴۴۷.۵۹۳ + (۹.۲۴۷ × وزن) + (۳.۰۹۸ × قد) − (۴.۳۳۰ × سن)</td>
+                <td>کالری مورد نیاز در حالت استراحت</td>
+              </tr>
+              <tr>
+                <td><strong>چربی بدن</strong></td>
+                <td>(۱.۲۰ × BMI) + (۰.۲۳ × سن) − (۱۰.۸ × جنسیت) − ۵.۴</td>
+                <td>جنسیت: ۱=مرد، ۰=زن</td>
+              </tr>
+              <tr>
+                <td><strong>وزن ایده‌آل (مرد)</strong></td>
+                <td>۵۰ + ۲.۳ × (قد به اینچ − ۶۰)</td>
+                <td>فرمول Devine</td>
+              </tr>
+              <tr>
+                <td><strong>وزن ایده‌آل (زن)</strong></td>
+                <td>۴۵.۵ + ۲.۳ × (قد به اینچ − ۶۰)</td>
+                <td>فرمول Devine</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    // BMI
+    document.getElementById('bmiForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const w = parseFloat(document.getElementById('bmiWeight').value);
+      const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+      const bmi = (w / (h * h)).toFixed(1);
+      let status = '', color = '';
+      if (bmi < 18.5) { status = 'کمبود وزن'; color = '#0dcaf0'; }
+      else if (bmi < 25) { status = 'نرمال'; color = '#198754'; }
+      else if (bmi < 30) { status = 'اضافه وزن'; color = '#ffc107'; }
+      else { status = 'چاقی'; color = '#dc3545'; }
+      document.getElementById('bmiValue').textContent = bmi;
+      document.getElementById('bmiStatus').textContent = status;
+      document.getElementById('bmiStatus').style.color = color;
+      document.getElementById('bmiResult').classList.remove('d-none');
+    });
+
+    // BMR
+    document.getElementById('bmrForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const w = parseFloat(document.getElementById('bmrWeight').value);
+      const h = parseFloat(document.getElementById('bmrHeight').value);
+      const a = parseFloat(document.getElementById('bmrAge').value);
+      const g = document.getElementById('bmrGender').value;
+      let bmr;
+      if (g === 'male') bmr = 88.362 + (13.397 * w) + (4.799 * h) - (5.677 * a);
+      else bmr = 447.593 + (9.247 * w) + (3.098 * h) - (4.330 * a);
+      document.getElementById('bmrValue').textContent = Math.round(bmr);
+      document.getElementById('bmrResult').classList.remove('d-none');
+    });
+
+    // Body Fat
+    document.getElementById('bfForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const bmi = parseFloat(document.getElementById('bfBmi').value);
+      const age = parseFloat(document.getElementById('bfAge').value);
+      const gender = parseFloat(document.getElementById('bfGender').value);
+      const bf = (1.20 * bmi) + (0.23 * age) - (10.8 * gender) - 5.4;
+      document.getElementById('bfValue').textContent = bf.toFixed(1) + '%';
+      document.getElementById('bfResult').classList.remove('d-none');
+    });
+
+    // Ideal Weight
+    document.getElementById('idealForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const hCm = parseFloat(document.getElementById('idealHeight').value);
+      const inches = hCm / 2.54;
+      const g = document.getElementById('idealGender').value;
+      let ideal;
+      if (g === 'male') ideal = 50 + 2.3 * (inches - 60);
+      else ideal = 45.5 + 2.3 * (inches - 60);
+      document.getElementById('idealValue').textContent = ideal.toFixed(1);
+      document.getElementById('idealResult').classList.remove('d-none');
+    });
+  </script>
+</body>
+</html>

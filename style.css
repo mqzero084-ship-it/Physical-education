@@ -1,0 +1,324 @@
+/* ===== Global Styles - Physical Education Dashboard ===== */
+:root {
+  --primary: #1a1a2e;
+  --secondary: #16213e;
+  --accent: #0f3460;
+  --success: #198754;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --info: #0dcaf0;
+  --light-bg: #f8f9fa;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazir', Vazir, sans-serif !important;
+  background-color: var(--light-bg);
+  margin: 0;
+  color: #333;
+}
+
+/* Logo Circle */
+.logo-circle {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background-color: #fff;
+  border-left: 1px solid #e9ecef;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.sidebar .brand {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar .brand h5 {
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sidebar .nav-link {
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.35rem;
+  color: #495057;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background-color: #e9ecef;
+  color: #000;
+  font-weight: 600;
+}
+
+.sidebar .nav-link i {
+  width: 22px;
+  text-align: center;
+}
+
+.sidebar .nav-section {
+  font-size: 0.75rem;
+  color: #adb5bd;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem 0.35rem;
+  margin-top: 0.5rem;
+}
+
+/* ===== Header ===== */
+.app-header {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  padding: 0.85rem 1.75rem;
+  margin-right: var(--sidebar-width);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.app-header .page-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+  margin-right: var(--sidebar-width);
+  padding: 1.75rem;
+  min-height: calc(100vh - 70px);
+}
+
+/* ===== Cards ===== */
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: var(--card-shadow);
+  background-color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.card-header-custom {
+  background: transparent;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Stats Cards */
+.stats-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  transition: transform 0.2s;
+}
+
+.stats-card:hover {
+  transform: translateY(-3px);
+}
+
+.stats-card .icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+  font-size: 1.35rem;
+}
+
+.stats-card .icon-box.bg-primary-soft { background: #e8eaf6; color: #3f51b5; }
+.stats-card .icon-box.bg-success-soft { background: #e8f5e9; color: #2e7d32; }
+.stats-card .icon-box.bg-warning-soft { background: #fff8e1; color: #f57f17; }
+.stats-card .icon-box.bg-info-soft { background: #e0f7fa; color: #00838f; }
+.stats-card .icon-box.bg-danger-soft { background: #fce4ec; color: #c62828; }
+
+.stats-card .value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stats-card .label {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+/* Tables */
+.table th {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #6c757d;
+  border-bottom-width: 1px;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+.badge-status {
+  padding: 0.35em 0.7em;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Forms */
+.form-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.form-control, .form-select {
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(26, 26, 46, 0.15);
+  border-color: #1a1a2e;
+}
+
+.btn-dark {
+  background-color: #1a1a2e;
+  border-color: #1a1a2e;
+}
+
+.btn-dark:hover {
+  background-color: #0f0f1a;
+  border-color: #0f0f1a;
+}
+
+.btn-outline-dark:hover {
+  background-color: #1a1a2e;
+  border-color: #1a1a2e;
+}
+
+/* Avatar */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #495057;
+}
+
+.avatar-lg {
+  width: 90px;
+  height: 90px;
+  font-size: 2rem;
+}
+
+/* Filter bar */
+.filter-bar {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 1.5rem;
+}
+
+/* Calculator result box */
+.result-box {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.result-box .result-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 220px;
+  }
+  .app-header,
+  .main-content {
+    margin-right: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    right: -100%;
+    width: 280px;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+  }
+  .sidebar.show {
+    right: 0;
+  }
+  .app-header,
+  .main-content {
+    margin-right: 0;
+  }
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+  }
+  .sidebar-overlay.show {
+    display: block;
+  }
+}
+
+/* Print */
+@media print {
+  .sidebar, .app-header, .no-print {
+    display: none !important;
+  }
+  .main-content {
+    margin-right: 0 !important;
+  }
+}
