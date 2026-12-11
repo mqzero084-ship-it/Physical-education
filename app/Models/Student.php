@@ -41,7 +41,8 @@ class Student
                     ph.height_cm, ph.weight_kg, ph.fitness_level, ph.team_member, ph.team_name,
                     ph.competition_rank, ph.competition_level,
                     ph.swim_score, ph.situp_score, ph.run_score, ph.pullup_score,
-                    sp.pe_quota, sp.pe_quota_used, sp.attendance_total, sp.attendance_present
+                    sp.pe_quota, sp.pe_quota_used, sp.attendance_total, sp.attendance_present,
+                    sp.mountain_total, sp.mountain_present, sp.obstacle_total, sp.obstacle_present
              FROM students s
              JOIN periods p ON p.id = s.period_id
              LEFT JOIN physical_records ph ON ph.student_id = s.id
